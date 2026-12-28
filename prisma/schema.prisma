@@ -1,0 +1,27 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id        Int          @id @default(autoincrement())
+  name      String       @db.VarChar(255)
+  status    CourseStatus @default(available)
+  summary   String       @db.Text
+  img       String       @db.VarChar(255)
+  sortOrder Int          @default(0) @map("sort_order")
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  @@map("courses")
+}
+
+enum CourseStatus {
+  available
+  soon
+}
